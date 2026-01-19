@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Requirements Document: thx Gratitude App</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+        h1 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #eee;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Product Requirements Document: "thx" Gratitude App (MVP)</h1>
+    
+    <hr>
+
+    <h2>1. Introduction</h2>
+    
+    <p>This document outlines the product requirements for the Minimum Viable Product (MVP) of <strong>thx</strong>, a web-first platform designed for customers to leave positive thank-you notes for staff at various businesses. The core concept of <strong>thx</strong> is to foster a positive feedback environment, distinguishing itself from traditional review sites by exclusively focusing on gratitude. All submitted messages will be moderated by an AI to ensure they adhere to the positive-only guideline.</p>
+    
+    <p>This PRD is intended for the freelance web developer who will be responsible for implementing the backend systems and core functionality of the MVP.</p>
+
+    <h2>2. Goals and Objectives</h2>
+
+    <p>The primary goal of this project is to build a functional and secure MVP of the <strong>thx</strong> platform within a 4-6 week timeframe. The MVP will serve as the foundation for future development and will be used to validate the core concept with real users and businesses.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Objective</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Build Core Backend</strong></td>
+                <td>Implement the necessary server-side logic, database structure, and APIs to power the platform's features.</td>
+            </tr>
+            <tr>
+                <td><strong>Enable User Interaction</strong></td>
+                <td>Allow customers to submit thank-you notes for specific businesses and view existing notes on public pages.</td>
+            </tr>
+            <tr>
+                <td><strong>Empower Businesses</strong></td>
+                <td>Provide a dashboard for business owners to manage their presence, view feedback, and engage with the platform.</td>
+            </tr>
+            <tr>
+                <td><strong>Ensure Positivity</strong></td>
+                <td>Integrate an AI-powered moderation system to filter and flag non-positive content automatically.</td>
+            </tr>
+            <tr>
+                <td><strong>Prepare for Growth</strong></td>
+                <td>Lay the groundwork for future features, such as business subscriptions, through payment gateway integration.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. User Personas</h2>
+
+    <p>There are three primary user personas for the <strong>thx</strong> platform:</p>
+
+    <ul>
+        <li><strong>The Customer:</strong> Any individual who wishes to leave a positive thank-you note for an employee or a business. Their interaction is primarily with the public-facing place pages.</li>
+        <li><strong>The Business Owner:</strong> The owner or manager of a registered business on the platform. They will use the admin dashboard to view feedback and manage their business's page.</li>
+        <li><strong>The Platform Administrator:</strong> The owner of the <strong>thx</strong> platform (Dame), who will have the highest level of control, including the ability to create new business listings and oversee moderated content.</li>
+    </ul>
+
+    <h2>4. Features and Functionality</h2>
+
+    <p>The scope of the MVP is focused on delivering the core experience. The following features are required:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>User Story</th>
+                <th>Acceptance Criteria</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Admin Dashboard</strong></td>
+                <td>As a business owner, I want a dashboard to see all the thank-you notes for my business and manage my page.</td>
+                <td>
+                    - Secure login for business owners.<br>
+                    - Ability to view all "thx" messages associated with their business.<br>
+                    - Interface to create/edit business information ("places").<br>
+                    - A section to review and approve/reject messages held by the AI moderator.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Dynamic Place Pages</strong></td>
+                <td>As a customer, I want to see a page for a business that shows all the positive thank-you notes it has received.</td>
+                <td>
+                    - Each business has a unique, publicly accessible URL.<br>
+                    - The page dynamically renders a feed of approved "thx" messages from the database.<br>
+                    - The design will be based on a template provided by the client.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>QR Code Generation</strong></td>
+                <td>As a business owner, I want a unique QR code for my business that I can display for customers to easily find my page.</td>
+                <td>
+                    - The system must generate a unique QR code for each business "place".<br>
+                    - The QR code should link directly to the business's dynamic place page.<br>
+                    - The QR code must be downloadable in both PNG and SVG formats from the admin dashboard.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>AI Moderation</strong></td>
+                <td>As the platform administrator, I want to ensure all content is positive by automatically filtering non-positive messages.</td>
+                <td>
+                    - Integration with an AI sentiment analysis API (e.g., OpenAI).<br>
+                    - Messages identified as non-positive are not publicly displayed and are sent to a moderation queue in the admin dashboard.<br>
+                    - The system should accurately distinguish between positive and non-positive content.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Business Claim Workflow</strong></td>
+                <td>As a business owner, I want a way to claim my business page on the platform to gain access to the dashboard.</td>
+                <td>
+                    - A clear workflow for business owners to verify their identity and ownership of a business.<br>
+                    - Upon successful verification, the user is granted access to the admin dashboard features for that business.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Payment Integration</strong></td>
+                <td>As the platform administrator, I want to have a payment system integrated to prepare for future subscription-based features for businesses.</td>
+                <td>
+                    - Integration with Stripe or a similar payment gateway.<br>
+                    - The system should be set up to handle future subscription models, although no active subscriptions will be processed in the MVP.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. Technical Requirements</h2>
+
+    <p>The project should be built using a modern, robust, and maintainable technology stack.</p>
+
+    <ul>
+        <li><strong>Web Framework:</strong> React / Next.js (or a similar modern framework)</li>
+        <li><strong>Backend:</strong> Node.js</li>
+        <li><strong>Database/Backend Service:</strong> Supabase, Firebase, or a similar backend-as-a-service platform.</li>
+        <li><strong>AI Integration:</strong> OpenAI API or a comparable sentiment analysis API.</li>
+        <li><strong>Code Quality:</strong> The codebase must be clean, well-documented, and maintainable.</li>
+        <li><strong>Responsiveness:</strong> All pages and features must be mobile-friendly and fully responsive across common screen sizes.</li>
+    </ul>
+
+    <h2>6. Design and UX/UI</h2>
+
+    <p>The client will provide the following design assets:</p>
+
+    <ul>
+        <li>Homepage Design</li>
+        <li>Place Page Template</li>
+    </ul>
+
+    <p>The developer's responsibility is to take these static designs and implement them as dynamic, functional, and secure web pages.</p>
+
+    <h2>7. Deliverables</h2>
+
+    <p>Upon completion of the project, the following deliverables are expected:</p>
+
+    <ol>
+        <li>A fully functional admin dashboard that meets all specified requirements.</li>
+        <li>Twenty (20) dynamic place pages, complete with their corresponding QR code links.</li>
+        <li>A working AI moderation system that correctly filters content.</li>
+        <li>A complete and tested business claiming workflow.</li>
+        <li>Clear documentation explaining how to add new places to the platform and generate their QR codes.</li>
+    </ol>
+
+    <h2>8. Timeline and Budget</h2>
+
+    <ul>
+        <li><strong>Timeline:</strong> The MVP should be completed within <strong>4 to 6 weeks</strong>.</li>
+        <li><strong>Budget:</strong> The budget for this fixed-price project is <strong>$4,000 - $6,000</strong>, negotiable based on the freelancer's experience and expertise.</li>
+    </ul>
+
+    <h2>9. Assumptions and Constraints</h2>
+
+    <ul>
+        <li>The client will provide all necessary design files and templates at the start of the project.</li>
+        <li>The client will be available for regular communication and feedback.</li>
+        <li>The scope of the project is strictly limited to the MVP features outlined in this document.</li>
+        <li>Only freelancers located in the U.S. may apply for this project.</li>
+    </ul>
+
+</body>
+</html>
